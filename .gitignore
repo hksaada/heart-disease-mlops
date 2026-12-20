@@ -1,0 +1,23 @@
+# Entornos y cachés
+.venv/
+.mlops/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+.DS_Store
+.vscode/
+
+# Salidas generadas localmente (se regeneran con los comandos del README)
+artifacts/
+reports/
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Secretos y configuración personal: NUNCA al repositorio
+.env
+.env.*
+configs/local*.yaml
