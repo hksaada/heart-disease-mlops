@@ -1,0 +1,59 @@
+# Configuración del proyecto Heart Disease
+entorno: dev
+
+datos:
+  ruta_csv: "data/alt/heart_disease.csv"
+  columna_objetivo: "target"
+  # Columnas que son categóricas (aunque vengan como números)
+  variables_categoricas: ["sex", "cp", "fbs", "restecg", "exang", "slope", "ca", "thal"]
+  # Columnas que son numéricas continuas
+  variables_numericas: ["age", "trestbps", "chol", "thalach", "oldpeak"]
+  # Columnas que tienen valores ausentes y necesitan imputación
+  columnas_con_nulos: ["ca", "thal"]
+
+entrenamiento:
+  test_size: 0.2
+  random_state: 42
+  cv_splits: 5
+  cv_shuffle: true
+  
+modelos:
+  umbral: 0.5
+  
+  dummy:
+    activo: true
+    tipo: "dummy"
+    hiperparametros:
+      strategy: "most_frequent"
+
+  logistic_regression:
+    activo: true
+    tipo: "logistic_regression"
+    hiperparametros:
+      max_iter: 1000
+      random_state: 42
+
+  random_forest:
+    activo: true
+    tipo: "random_forest"
+    hiperparametros:
+      n_estimators: 100
+      max_depth: 5
+      random_state: 42
+
+mlflow:
+  tracking_uri: "sqlite:///mlflow.db"
+  experimento: "heart_disease_experiment_v2"
+  modelo_registrado: "heart-disease-model"
+  version_modelo: 2
+  registrar_modelo: false
+
+rutas:
+  artifacts: "artifacts"
+  modelos: "artifacts/modelos"
+
+batch:
+  ruta_entrada: "data/alt/heart_test.csv"
+  ruta_salida: "data/alt/resultados_predicciones.csv"
+  api_url: "http://127.0.0.1:8000/predict"
+  timeout: 5
