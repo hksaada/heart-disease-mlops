@@ -1,7 +1,7 @@
 # Heart Disease MLOps
 
 **Práctica final de PONTIA**  
-**Autores:** Saad Ali Hussain Kausar e Ismael. Desarrollo y revisión compartidos.
+**Autores:** Saad Ali Hussain Kausar e Ismael Scigliano. Desarrollo y revisión compartidos.
 
 Este repositorio reúne un pipeline reproducible de clasificación, seguimiento de experimentos con MLflow, API de inferencia, procesamiento batch por HTTP, monitorización de drift y pruebas automatizadas. **Proyecto académico; no es una herramienta de diagnóstico médico.**
 
@@ -55,7 +55,7 @@ heart-disease-mlops/
 Requisitos: **Python 3.12**, `uv` y Git.
 
 ```powershell
-git clone URL_DEL_REPOSITORIO
+git clone https://github.com/hksaada/heart-disease-mlops.git
 cd heart-disease-mlops
 uv python install 3.12
 uv venv .mlops --python 3.12
