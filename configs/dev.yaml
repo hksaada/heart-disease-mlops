@@ -43,10 +43,10 @@ modelos:
 
 mlflow:
   tracking_uri: "sqlite:///mlflow.db"
-  experimento: "heart_disease_experiment_v2"
+  experimento: "heart_disease_experiment"
   modelo_registrado: "heart-disease-model"
-  version_modelo: 2
-  registrar_modelo: false
+  version_modelo: 1
+  registrar_modelo: true
 
 rutas:
   artifacts: "artifacts"

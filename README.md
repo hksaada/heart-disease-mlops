@@ -63,7 +63,7 @@ uv venv .mlops --python 3.12
 uv sync --active --locked
 ```
 
-Sustituir `URL_DEL_REPOSITORIO` por la URL definitiva. Si no puede activarse el entorno, usar ` .\.mlops\Scripts\python.exe` en lugar de `python`. Los parámetros, rutas relativas, modelos activos, umbral, MLflow y batch se configuran en `configs/dev.yaml`.
+Si no puede activarse el entorno, usar ` .\.mlops\Scripts\python.exe` en lugar de `python`. Los parámetros, rutas relativas, modelos activos, umbral, MLflow y batch se configuran en `configs/dev.yaml`.
 
 
 Comparar con `csv_sha256` en `data/alt/heart_disease.metadata.json`.
@@ -165,8 +165,3 @@ Streamlit consume FastAPI; no carga directamente el modelo.
 
 - La identificación de los datos está en `data/alt/heart_disease.metadata.json` (versión y SHA-256).
 - `dev.yaml` contiene la configuración reproducible y MLflow registra parámetros y métricas.
-- **Antes de entregar**, vincular el commit real (`git rev-parse HEAD`) con la ejecución y el modelo registrados; no inventar identificadores.
-- El registro MLflow es local y requiere preparación en una instalación nueva.
-- El batch es sintético y el drift es simulado; ninguno valida uso clínico.
-
-**Verificación final pendiente:** probar instalación, registro, API, batch, drift y tests desde un clon limpio; sustituir la URL provisional y revisar qué evidencias se publicarán. No se afirma que esa prueba completa ya se haya realizado.
